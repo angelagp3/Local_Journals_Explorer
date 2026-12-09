@@ -14,12 +14,13 @@ mapas_originales <- list(
 # Prepares spatial data and select the published indicator for each panel
 preparar_mapa <- function(x, panel) {
   stopifnot(inherits(x, 'sf'))
+  if (identical(attr(x, 'lje_prepared_panel'), panel)) return(x)
   
   variable <- if (panel == 'A') 'article_percent' else 'percent_articles'
   
   if (!variable %in% names(x)) stop(paste('No encuentro', variable))
   
-  x <- sf::st_transform(x, 4326)
+  if (!isTRUE(sf::st_crs(x) == sf::st_crs(4326))) x <- sf::st_transform(x, 4326)
   x$map_value <- suppressWarnings(as.numeric(x[[variable]]))
   
   if (!'admin' %in% names(x)) stop('No encuentro la columna admin')

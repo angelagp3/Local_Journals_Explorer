@@ -33,7 +33,7 @@ country_comparison_ui <- function() {
                                    selected = "", width = "100%")),
                 div(class = "country-control country-reset",
                     actionButton("cmp_reset", "Reset comparison",
-                                 icon = icon("rotate-ccw"), class = "btn-outline-secondary"))),
+                                 icon = icon("undo"), class = "btn-outline-secondary"))),
             div(class = "country-compare-context", textOutput("cmp_selection_note"))),
         uiOutput("cmp_country_columns"),
         div(class = "country-methods",

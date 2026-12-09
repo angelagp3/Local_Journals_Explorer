@@ -163,7 +163,8 @@ dibujar_mapa_filtrado <- function(df,panel,paises=character(0),todos=TRUE,minimu
         options=list(padding=c(25,25),maxZoom=7)))
   }
   if(!todos && length(paises)) {
-    spatial <- sf::st_transform(mapas_originales$Territory$A,4326)
+    spatial <- mapas_originales$Territory$A
+    if (!isTRUE(sf::st_crs(spatial) == sf::st_crs(4326))) spatial <- sf::st_transform(spatial,4326)
     selected <- spatial[clave_geo(spatial$admin) %in% clave_geo(paises),,drop=FALSE]
     if(nrow(selected)) {
       bbox <- sf::st_bbox(selected)
