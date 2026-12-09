@@ -41,9 +41,7 @@ country_comparison_ui <- function() {
               tags$summary("Data sources, definitions and limitations"),
               p("Source: reconstructed journal–country records from 2023 article counts, metadata and locality classifications. Results are exploratory and should not be assumed identical to the published figures."),
               p("Country means the country associated with the articles, not necessarily the journal's publisher. Region is the geographical region of the selected country."),
-              p("Mainstream refers to indexing in Web of Science or Scopus. The percentage counts distinct journals, not articles. A journal may be both mainstream and locally classified."),
-              p("Article totals, field shares and Top 5 exclude ambiguous article counts. The All journals directory retains those records and displays an em dash for missing article counts."),
-              p("Each journal table has its own domain filter, which does not change the KPIs, chart or Top 5. Source links open OpenAlex.")))))
+              p("Mainstream refers to indexing in Web of Science or Scopus. The percentage counts distinct journals, not articles. A journal may be both mainstream and locally classified.")))))
 }
 
 # Load country-journal records and update the selected countries.
