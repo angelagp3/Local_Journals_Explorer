@@ -1,7 +1,7 @@
 # Landing page introducing the study and dashboard navigation
 
 inicio_panel <- function() {
-  bslib::nav_panel('Intro',value='home',
+  bslib::nav_panel('Start page',value='home',
                    div(class='home-page',
                        tags$section(class='home-hero',
                                     div(class='home-eyebrow','Based on the article by Di Césare & Robinson-García (2026)'),
