@@ -1,29 +1,24 @@
-
 # Landing page introducing the study and dashboard navigation
 
 inicio_panel <- function() {
-  bslib::nav_panel('Start here',value='home',
+  bslib::nav_panel('Intro',value='home',
                    div(class='home-page',
                        tags$section(class='home-hero',
-                                    div(class='home-eyebrow','Di Césare & Robinson-García · Scientometrics (2026)'),
-                                    h1('Exploring local journals'),
-                                    p(class='home-lead','Three dimensions of locality and the original interactive figures from the published study.'),
-                                    p(class='home-hero-secondary','Explore the original published figures in the three locality dimensions, or use Country comparison to investigate reconstructed journal-country data for 2023.')),
+                                    div(class='home-eyebrow','Based on the article by Di Césare & Robinson-García (2026)'),
+                                    h1('Local Journals Explorer'),
+                                    p(class='home-lead','Locality is addressed from the perspective of three complementary dimensions: Territory, Producers, and Recipients.'),
+                                    p(class='home-hero-secondary','By measuring each dimension through their own operational approach, we capture what we call the locally situated, informed, and relevant journals.')),
                        tags$section(class='home-section',
-                                    div(class='home-section-heading',div(class='home-section-kicker','THE CONCEPTUAL FRAMEWORK'),h2('Three complementary definitions')),
+                                    div(class='home-section-heading',h2('Our local research framework')),
                                     div(class='home-definition-grid',
-                                        div(class='home-definition',span(class='home-definition-label','TERRITORY'),h3('Locally situated'),p('Geographical place names in article titles. Original Figures 3–5.')),
-                                        div(class='home-definition',span(class='home-definition-label','PRODUCERS'),h3('Locally informed'),p('Geographically concentrated references. Original Figures 6–8.')),
-                                        div(class='home-definition',span(class='home-definition-label','RECIPIENTS'),h3('Locally relevant'),p('Geographically concentrated received citations. Original Figures 9–11.')))),
+                                        div(class='home-definition',span(class='home-definition-label','TERRITORY'),h3('Locally situated journals'),p("Identified through the presence of place names (toponyms) in their articles' titles.")),
+                                        div(class='home-definition',span(class='home-definition-label','PRODUCERS'),h3('Locally informed journals'),p('Identified through the geographically concentrated references their articles list.')),
+                                        div(class='home-definition',span(class='home-definition-label','RECIPIENTS'),h3('Locally relevant journals'),p('Identified through the geographically concentrated citations their articles receive.')))),
                        tags$section(class='home-section',
-                                    div(class='home-section-heading',div(class='home-section-kicker','HOW TO READ THIS VERSION'),h2('Published results and geographical filters')),
-                                    p('The original figure views use paper_2_results.RData, preserving the published charts and colours.'),
-                                    p('The country selection controls the maps; the regional selection controls the published regional comparisons. Country selection does not filter Mainstream or Non-English & Open Access.'),
-                                    p('The original regional medians and percentage-point changes are preserved when filtering by continent.'),
-                                    p('Country comparison is an additional exploratory analysis based on reconstructed journal-level data; its estimates are not the published figure values.'),
-                                    div(class='home-method-note',tags$strong('Important: '),
-                                        'Mainstream means indexed in WoS or Scopus, not higher research quality. References associated with a country are not equivalent to articles published by that country.')),
-                       tags$footer(class='home-footer',
-                                   strong('Source article'),p('Presence and visibility of local journals in international scientific databases (2026).'),
-                                   tags$a('Read the published methodology',href='https://doi.org/10.1007/s11192-026-05810-y',target='_blank',rel='noopener noreferrer'))))
-}
+                                    div(class='home-section-heading',h2('Main results of our research')),
+                                    p('Local journals circulate primarily outside the mainstream, in knowledge circuits that are particularly important for the Global South.'),
+                                    p('Regardless of their field, language, or access type, most local journals are poorly represented in the mainstream (meaning Web of Science and Scopus).'),
+                                    p('Countries publishing in non-English and open access local journals do not follow clear patterns when examined from different locality perspectives.'),
+                                    p('Latin America’s limited mainstream presence is more consistently associated with local journals.'),
+                                    div(class='home-method-note',tags$strong('Full article: '),tags$a('Read "Presence and visibility of local journals in international scientific databases" published in Scientometrics by Di Césare & Robinson-García (2026).',href='https://doi.org/10.1007/s11192-026-05810-y',target='_blank',rel='noopener noreferrer')))))
+                       }

@@ -99,9 +99,12 @@ dibujar_boxplot_seleccion <- function(datos, orden, regiones_visibles, paises, t
   
   p <- plotly::layout(p,hovermode='closest',xaxis=list(title=titulo_x,range=c(0,100),
                                                        tickvals=c(0,25,50,75,100),zeroline=FALSE),
-                      yaxis=list(title='Region',tickmode='array',tickvals=seq_along(orden)-1,
-                                 ticktext=orden,range=c(-.55,length(orden)-.45),zeroline=FALSE),
-                      margin=list(l=205,r=25,t=25,b=80),plot_bgcolor='white',paper_bgcolor='white',
+                      yaxis=list(title=list(text='Region',standoff=12),automargin=TRUE,
+                                 tickmode='array',tickvals=seq_along(orden)-1,
+                                 ticktext=ifelse(orden == 'Central America & the Caribbean',
+                                                 'Central America<br>& the Caribbean',orden),
+                                 range=c(-.55,length(orden)-.45),zeroline=FALSE),
+                      margin=list(l=175,r=25,t=25,b=80),plot_bgcolor='white',paper_bgcolor='white',
                       font=list(family='Arial',size=12,color='#243746'))
   
   plotly::config(p,displaylogo=FALSE,modeBarButtonsToRemove=c('lasso2d','select2d','autoScale2d','toggleSpikelines'),
@@ -163,8 +166,7 @@ dibujar_mapa_filtrado <- function(df,panel,paises=character(0),todos=TRUE,minimu
         options=list(padding=c(25,25),maxZoom=7)))
   }
   if(!todos && length(paises)) {
-    spatial <- mapas_originales$Territory$A
-    if (!isTRUE(sf::st_crs(spatial) == sf::st_crs(4326))) spatial <- sf::st_transform(spatial,4326)
+    spatial <- sf::st_transform(mapas_originales$Territory$A,4326)
     selected <- spatial[clave_geo(spatial$admin) %in% clave_geo(paises),,drop=FALSE]
     if(nrow(selected)) {
       bbox <- sf::st_bbox(selected)

@@ -1,2 +1,2 @@
-# Desactiva la carga automatica de scripts de R/ por Shiny.
-# app.R carga primero paper_2_results.RData y despues los scripts en orden.
+# Disable Shiny's automatic loading of scripts from R/.
+# app.R loads paper_2_results.RData first, followed by the scripts in order.

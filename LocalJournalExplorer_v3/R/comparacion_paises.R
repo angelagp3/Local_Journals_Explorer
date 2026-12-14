@@ -5,6 +5,46 @@ country_comparison_inline_styles <- function() {
   tags$style(htmltools::HTML("/* CSS embedded in the Country comparison panel to avoid stale stylesheet cache. */\n.ljcc {max-width:none!important;width:100%!important;margin:16px auto 36px!important;padding:0 10px 20px;}\n.ljcc .country-filter-card {background:#e8f2f4;border:1px solid #d5e5e9;border-radius:12px;padding:17px 19px;margin:12px 0 20px;}\n.ljcc .country-filter-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(155px,.56fr);gap:14px;align-items:end;}\n.ljcc .country-control {min-width:0;}\n.ljcc .country-control .shiny-input-container {width:100%!important;margin:0!important;}\n.ljcc .country-reset .btn {width:100%;min-height:39px;}\n.ljcc .country-compare-context {font-size:12px;color:#527480;margin-top:12px;}\n.ljcc .country-v2-grid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:start!important;width:100%!important;max-width:none!important;margin:16px 0 22px!important;}\n.ljcc .country-v2-grid.country-v2-single {grid-template-columns:minmax(0,1fr)!important;max-width:980px!important;margin-left:auto!important;margin-right:auto!important;}\n.ljcc .country-v2-column {display:flex!important;flex-direction:column!important;gap:15px!important;min-width:0!important;width:100%!important;max-width:100%!important;}\n.ljcc .country-v2-profile,.ljcc .country-v2-panel {display:block!important;background:#fff!important;border:1px solid #d7e5e9!important;border-radius:13px!important;box-shadow:0 3px 12px rgba(23,60,80,.075)!important;overflow:hidden!important;min-width:0!important;max-width:100%!important;}\n.ljcc .country-v2-hero-heading {display:flex!important;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#173C50!important;color:#fff!important;padding:13px 18px!important;}\n.ljcc .country-v2-hero-heading h2 {margin:0!important;font-size:23px!important;line-height:1.15!important;color:#fff!important;font-weight:700!important;}\n.ljcc .country-v2-region {font-size:12px!important;color:#D6E8EA!important;}\n.ljcc .country-v2-hero-body {display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(145px,.8fr)!important;align-items:stretch!important;gap:12px!important;padding:15px!important;}\n.ljcc .country-v2-kpis {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;min-width:0!important;}\n.ljcc .country-v2-kpi {display:flex!important;flex-direction:column!important;justify-content:center;gap:6px!important;padding:12px 10px!important;border-radius:9px!important;border:1px solid #e0eaed!important;background:#f3f8f9!important;min-width:0!important;}\n.ljcc .country-v2-kpi span {color:#58717c!important;font-size:12px!important;line-height:1.25!important;}\n.ljcc .country-v2-kpi strong {display:block!important;color:#173c50!important;font-size:23px!important;line-height:1.08!important;overflow-wrap:anywhere;}\n.ljcc .country-v2-kpi strong.country-v2-kpi-field {font-size:15px!important;line-height:1.2!important;}\n.ljcc .country-v2-kpi small {color:#607987!important;font-size:11px!important;}\n.ljcc .country-v2-map-box {display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;border-radius:9px!important;background:#f5fafb!important;overflow:hidden!important;padding:4px!important;}\n.ljcc .country-v2-map-box .shiny-plot-output {height:155px!important;width:100%!important;max-width:100%!important;}\n.ljcc .country-v2-footnote {font-size:11px!important;color:#667b84!important;padding:0 16px 12px!important;margin:0!important;}\n.ljcc .country-v2-panel {padding:16px!important;}\n.ljcc .country-v2-panel h3 {font-size:16px!important;color:#173c50!important;font-weight:700!important;margin:0 0 5px!important;line-height:1.25!important;}\n.ljcc .country-v2-help {font-size:12px!important;color:#607987!important;margin:0 0 9px!important;}\n.ljcc .country-v2-top-list {padding-left:23px!important;margin:4px 0 0!important;}\n.ljcc .country-v2-top-list li {padding:8px 0!important;border-bottom:1px solid #e5eef0!important;}\n.ljcc .country-v2-top-list li:last-child {border-bottom:0!important;}\n.ljcc .country-v2-top-list a {color:#247b85!important;text-decoration:none!important;font-weight:600!important;}\n.ljcc .country-v2-top-list strong {display:block!important;color:#58717c!important;font-size:12px!important;margin-top:2px!important;}\n.ljcc .country-v2-directory-tools {display:flex!important;justify-content:flex-start!important;}\n.ljcc .country-v2-directory-tools .shiny-input-container {width:min(270px,100%)!important;margin:0 0 10px!important;}\n.ljcc .country-v2-directory-tools label {font-size:12px!important;color:#587582!important;}\n.ljcc .country-v2-panel .dataTables_wrapper {padding:0!important;max-width:100%!important;}\n.ljcc .country-v2-panel .dataTables_filter input {max-width:155px!important;}\n.ljcc .country-v2-panel table {font-size:12px!important;width:100%!important;}\n.ljcc .country-v2-panel table td,.ljcc .country-v2-panel table th {white-space:normal!important;overflow-wrap:anywhere!important;}\n@media (max-width:1100px) {\n  .ljcc .country-v2-hero-body {grid-template-columns:1fr!important;}\n  .ljcc .country-v2-map-box .shiny-plot-output {height:125px!important;}\n  .ljcc .country-v2-kpi strong {font-size:20px!important;}\n  .ljcc .country-v2-kpi strong.country-v2-kpi-field {font-size:14px!important;}\n}\n@media (max-width:760px) {\n  .ljcc .country-filter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}\n  .ljcc .country-v2-grid {grid-template-columns:1fr!important;}\n  .ljcc .country-v2-grid.country-v2-single {max-width:none!important;}\n  .ljcc .country-v2-hero-body {grid-template-columns:minmax(0,1.4fr) minmax(120px,.8fr)!important;}\n}\n@media (max-width:520px) {\n  .ljcc .country-filter-grid {grid-template-columns:1fr!important;}\n  .ljcc .country-v2-hero-body {grid-template-columns:1fr!important;}\n  .ljcc .country-v2-kpi strong {font-size:20px!important;}\n}\n"))
 }
 
+# Read the original Paper 2 percentages, not reconstructed exploratory data
+country_paper_metrics <- function(country, dimension) {
+  aliases <- c(
+    "Brunei" = "Brunei Darussalam",
+    "Cabo Verde" = "Republic of Cabo Verde",
+    "Czechia" = "Czech Republic",
+    "East Timor" = "Timor-Leste",
+    "Falkland Islands" = "Falkland Islands / Malvinas",
+    "Faroe Islands" = "Faeroe Islands",
+    "Gambia" = "The Gambia",
+    "Hong Kong S.A.R." = "Hong Kong",
+    "Ivory Coast" = "Côte d'Ivoire",
+    "Laos" = "Lao PDR",
+    "Macao S.A.R" = "Macao",
+    "North Korea" = "Dem. Rep. Korea",
+    "Republic of Serbia" = "Serbia",
+    "Russia" = "Russian Federation",
+    "South Korea" = "Republic of Korea",
+    "São Tomé and Príncipe" = "São Tomé and Principe",
+    "The Bahamas" = "Bahamas",
+    "United Republic of Tanzania" = "Tanzania",
+    "United States of America" = "United States",
+    "eSwatini" = "Kingdom of eSwatini"
+  )
+  paper_country <- if (country %in% names(aliases)) unname(aliases[country]) else country
+  figure <- switch(dimension, situated = figure5, informed = figure8, relevant = figure11)
+  figure_num <- switch(dimension, situated = "5", informed = "8", relevant = "11")
+  d <- quitar_geometria(figure)
+  get_metric <- function(metric) {
+    values <- d$percent[which(as.character(d$name_long) == paper_country &
+                              as.character(d$metric) == metric)]
+    if (length(values) > 1L) stop("Duplicate Paper 2 country/metric: ", paper_country, " / ", metric)
+    available <- length(values) == 1L && is.finite(values[1])
+    list(pct = if (available) sprintf("%.1f%%", values[1]) else "—",
+         detail = paste0("Paper 2 · Figure ", figure_num,
+                         if (!available) " · No data" else ""))
+  }
+  list(non_english = get_metric("Non-English"), open_access = get_metric("Open Access"))
+}
+
 # Filters, country columns and methodological notes
 country_comparison_ui <- function() {
   bslib::nav_panel(
@@ -15,8 +55,7 @@ country_comparison_ui <- function() {
             div(class = "compact-section-heading",
                 h2("Explore and compare countries"),
                 span(class = "compact-figure-caption", "Journal-level exploration · 2023")),
-            p("Explore locally classified journals and compare up to two countries. " ,
-              "These indicators are reconstructed from journal–country records, not from the published figures.")),
+            p("Explore locally classified journals and compare up to two countries. ")),
         div(class = "country-filter-card",
             div(class = "country-filter-grid",
                 div(class = "country-control",
@@ -33,18 +72,18 @@ country_comparison_ui <- function() {
                                    selected = "", width = "100%")),
                 div(class = "country-control country-reset",
                     actionButton("cmp_reset", "Reset comparison",
-                                 icon = icon("undo"), class = "btn-outline-secondary"))),
+                                 icon = icon("rotate-ccw"), class = "btn-outline-secondary"))),
             div(class = "country-compare-context", textOutput("cmp_selection_note"))),
         uiOutput("cmp_country_columns"),
         div(class = "country-methods",
             tags$details(
               tags$summary("Data sources, definitions and limitations"),
-              p("Source: reconstructed journal–country records from 2023 article counts, metadata and locality classifications. Results are exploratory and should not be assumed identical to the published figures."),
+              p("Source: reconstructed journal–country records from 2023 article counts, metadata and locality classifications. Non-English and Open Access percentages are taken directly from Paper 2 (Figures 5, 8 and 11), without recalculation. A dash indicates no published value."),
               p("Country means the country associated with the articles, not necessarily the journal's publisher. Region is the geographical region of the selected country."),
               p("Mainstream refers to indexing in Web of Science or Scopus. The percentage counts distinct journals, not articles. A journal may be both mainstream and locally classified.")))))
 }
 
-# Load country-journal records and update the selected countries.
+# Load country-journal records and update the selected countries
 country_comparison_server <- function(input, output, session) {
   data_file <- "data/country_journals_exploratory.csv.gz"
   if (!file.exists(data_file)) {
@@ -168,6 +207,9 @@ country_comparison_server <- function(input, output, session) {
         n_journals <- length(unique(one$OA_source_ID))
         indexed <- one$mainstream[!is.na(one$mainstream)]
         share <- if (length(indexed)) sprintf("%.1f%%", 100 * mean(indexed == 1)) else "—"
+        paper_metrics <- country_paper_metrics(country, input$cmp_dimension)
+        non_english <- paper_metrics$non_english
+        open_access <- paper_metrics$open_access
         fields <- known[!is.na(known$domain) & known$domain != "Unknown", , drop = FALSE]
         dom <- if (nrow(fields)) {
           x <- stats::aggregate(articles_2023 ~ domain, data = fields, FUN = sum)
@@ -185,10 +227,11 @@ country_comparison_server <- function(input, output, session) {
                   div(class = "country-v2-kpi", span("Distinct journals"), strong(fmt(n_journals))),
                   div(class = "country-v2-kpi", span("Articles · 2023"), strong(fmt(total_articles))),
                   div(class = "country-v2-kpi", span("Indexed in WoS / Scopus"), strong(share)),
-                  div(class = "country-v2-kpi", span("Predominant field"), strong(class = "country-v2-kpi-field", dom), tags$small(main_field_share))),
+                  div(class = "country-v2-kpi", span("Non-English journals"), strong(non_english$pct)),
+                  div(class = "country-v2-kpi", span("Open access journals"), strong(open_access$pct)),div(class = "country-v2-kpi", span("Predominant field"), strong(class = "country-v2-kpi-field", dom), tags$small(main_field_share))),
               div(class = "country-v2-map-box", plotOutput(paste0("cmp_map_", i), height = "155px"))),
           if (missing_n > 0) p(class = "country-v2-footnote",
-                               paste(fmt(missing_n), "journal–country records have an ambiguous article count."))
+                               paste(fmt(missing_n), "journal–country records have an unavailable article count."))
         )
       })
       
@@ -261,7 +304,7 @@ country_comparison_server <- function(input, output, session) {
         
       }, res = 96)
       
-      # Distribution of counted articles across scientific domains.
+      # Distribution of counted articles across scientific domains
       output[[paste0("cmp_domain_plot_", i)]] <- plotly::renderPlotly({
         one <- df_for()
         fields <- c("Social Sciences", "Physical Sciences", "Health Sciences", "Life Sciences")
