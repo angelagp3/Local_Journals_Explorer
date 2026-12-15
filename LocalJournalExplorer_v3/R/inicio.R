@@ -1,13 +1,16 @@
 # Landing page introducing the study and dashboard navigation
 
 inicio_panel <- function() {
-  bslib::nav_panel('Start page',value='home',
+  bslib::nav_panel('Home',value='home',
                    div(class='home-page',
                        tags$section(class='home-hero',
-                                    div(class='home-eyebrow','Based on the article by Di Césare & Robinson-García (2026)'),
+                                    div(class='home-eyebrow','Based on the article "Presence and visibility of local journals in international scientific databases" by Di Césare & Robinson-García (2026)'),
                                     h1('Local Journals Explorer'),
                                     p(class='home-lead','Locality is addressed from the perspective of three complementary dimensions: Territory, Producers, and Recipients.'),
-                                    p(class='home-hero-secondary','By measuring each dimension through their own operational approach, we capture what we call the locally situated, informed, and relevant journals.')),
+                                    p(class='home-hero-secondary','Mainstream databases present significant language, geographical, disciplinary, and thematic biases, particularly against research addressing local needs. Evaluation policies framed around mainstream-based indicators tend to reproduce these biases and, consequently, 
+                                      underestimate local research. We address this issue empirically by merging four databases and conducting a large-scale analysis of local journals across mainstream (WOS and Scopus) and non-mainstream (OpenAlex and DOAJ) knowledge circuits. We aim to (1) determine the representation of local journals in the four databases, 
+                                      (2) assess the visibility of the fields and countries publishing in them, and (3) examine their non-English and open access features. We build a dataset of more than 75,000 OpenAlex journals, which are enriched with WOS, Scopus, and DOAJ variables and characterised as local or global according to our local research framework.
+                                      Locality is addressed from the perspective of three complementary dimensions: Territory, Producers, and Recipients. By measuring each dimension through their own operational approach, we capture what we call the locally situated, informed, and relevant journals.')),
                        tags$section(class='home-section',
                                     div(class='home-section-heading',h2('Our local research framework')),
                                     div(class='home-definition-grid',
