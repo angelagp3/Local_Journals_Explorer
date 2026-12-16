@@ -132,8 +132,10 @@ map_range_control <- function(input_id, label) {
 ui <- page_navbar(
   fillable=FALSE,
   title='Local Journals Explorer',
-  header=tags$head(tags$link(rel='stylesheet',href='dashboard.css'),tags$script(src='map-gradient.js')),
-
+  header = tags$head(
+    tags$link(rel = 'stylesheet', href = 'dashboard.css?v=2'),
+    tags$script(src = 'map-gradient.js')
+  ),
   theme=bs_theme(version=5,bg='#F3F6F8',fg='#253B49',primary='#247B85'),
   inicio_panel(),
   locality_panel('territory'),locality_panel('producers'),locality_panel('recipients'),
