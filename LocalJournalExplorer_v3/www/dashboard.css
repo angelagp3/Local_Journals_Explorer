@@ -51,6 +51,10 @@
 .home-hero h1 { color: #fff; font-size: clamp(1.65rem, 3.2vw, 2.45rem); margin: 0 0 12px; font-weight: 650; }
 .home-lead { font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.6; max-width: 900px; margin-bottom: 9px; }
 .home-hero-secondary { color: #D9EBED; margin: 0; max-width: 100%; }
+.home-hero p.home-hero-secondary {
+  max-width: none !important;
+  width: 100% !important;
+}
 .home-hero-meta { display:flex; flex-wrap:wrap; gap: 8px; margin-top: 24px; }
 .home-hero-meta span { padding: 6px 10px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.20); border-radius: 6px; font-size: .78rem; }
 .home-section { margin-top: 31px; }
@@ -79,11 +83,6 @@
 .home-footer p { font-size:.83rem; margin:6px 0; color:var(--home-muted); }
 .home-footer a { color:var(--home-teal); font-weight:650; font-size:.85rem; }
 .home-footer .home-footer-note { max-width:390px; font-size:.8rem; }
-/* Expand the introductory paragraph to the full container width */
-.home-hero p.home-hero-secondary {
-  max-width: none !important;
-  width: 100% !important;
-}
 @media(max-width:850px) {
   .home-definition-grid {grid-template-columns:1fr;}
   .home-card-grid, .home-reading-grid {grid-template-columns:1fr;}
