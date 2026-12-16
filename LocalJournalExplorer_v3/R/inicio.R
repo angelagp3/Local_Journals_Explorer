@@ -20,10 +20,17 @@ inicio_panel <- function() {
                                         div(class='home-definition',span(class='home-definition-label','RECIPIENTS'),h3('Locally relevant journals'),p('Identified through the geographically concentrated citations their articles receive.')))),
                        tags$section(class='home-section',
                                     div(class='home-section-heading',h2('Main results of our research')),
-                                    p('Local journals circulate primarily outside the mainstream, in knowledge circuits that are particularly important for the Global South.'),
-                                    p('Regardless of their field, language, or access type, most local journals are poorly represented in the mainstream (meaning Web of Science and Scopus).'),
-                                    p('Countries publishing in non-English and open access local journals do not follow clear patterns when examined from different locality perspectives.'),
-                                    p('Latin America’s limited mainstream presence is more consistently associated with local journals.'),
-                                    p('From a policy perspective, local research should not be discussed and evaluated solely from the content covered by WOS and Scopus.'),
-                                    div(class='home-method-note',tags$strong('Full article: '),tags$a('Read "Presence and visibility of local journals in international scientific databases" published in Scientometrics by Di Césare & Robinson-García (2026).',href='https://doi.org/10.1007/s11192-026-05810-y',target='_blank',rel='noopener noreferrer')))))
+                                    tags$ul(
+                                      class = 'home-results-list',
+                                      
+                                      tags$li('Local journals circulate primarily outside the mainstream, in knowledge circuits that are particularly important for the Global South.'),
+                                      
+                                      tags$li('Regardless of their field, language, or access type, most local journals are poorly represented in the mainstream (meaning Web of Science and Scopus).'),
+                                      
+                                      tags$li('Countries publishing in non-English and open access local journals do not follow clear patterns when examined from different locality perspectives.'),
+                                      
+                                      tags$li('Latin America’s limited mainstream presence is more consistently associated with local journals.'),
+                                      
+                                      tags$li('From a policy perspective, local research should not be discussed and evaluated solely from the content covered by WOS and Scopus.')
+                                    ))))
 }

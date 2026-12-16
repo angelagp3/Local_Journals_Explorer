@@ -35,7 +35,7 @@ country_paper_metrics <- function(country, dimension) {
   d <- quitar_geometria(figure)
   get_metric <- function(metric) {
     values <- d$percent[which(as.character(d$name_long) == paper_country &
-                              as.character(d$metric) == metric)]
+                                as.character(d$metric) == metric)]
     if (length(values) > 1L) stop("Duplicate Paper 2 country/metric: ", paper_country, " / ", metric)
     available <- length(values) == 1L && is.finite(values[1])
     list(pct = if (available) sprintf("%.1f%%", values[1]) else "—",
@@ -53,9 +53,9 @@ country_comparison_ui <- function() {
         country_comparison_inline_styles(),
         div(class = "compact-section-intro",
             div(class = "compact-section-heading",
-                h2("Explore and compare countries"),
-                span(class = "compact-figure-caption", "Journal-level exploration · 2023")),
-            p("Explore locally classified journals and compare up to two countries. ")),
+                h2("Country comparison"),
+                span(class = "compact-figure-caption")),
+            p("Explore and compare up to two countries that published articles in local journals during 2023.")),
         div(class = "country-filter-card",
             div(class = "country-filter-grid",
                 div(class = "country-control",
@@ -75,13 +75,13 @@ country_comparison_ui <- function() {
                                  icon = icon("rotate-ccw"), class = "btn-outline-secondary"))),
             div(class = "country-compare-context", textOutput("cmp_selection_note"))),
         uiOutput("cmp_country_columns"),
-        div(class = "country-methods",
-            tags$details(
-              tags$summary("Data sources, definitions and limitations"),
-              p("Source: reconstructed journal–country records from 2023 article counts, metadata and locality classifications. Non-English and Open Access percentages are taken directly from Paper 2 (Figures 5, 8 and 11), without recalculation. A dash indicates no published value."),
-              p("Country means the country associated with the articles, not necessarily the journal's publisher. Region is the geographical region of the selected country."),
-              p("Mainstream refers to indexing in Web of Science or Scopus. The percentage counts distinct journals, not articles. A journal may be both mainstream and locally classified.")))))
-}
+        #div(class = "country-methods",
+        #tags$details(
+        #tags$summary("Data sources, definitions and limitations"),
+        #p("Source: reconstructed journal–country records from 2023 article counts, metadata and locality classifications. Non-English and Open Access percentages are taken directly from Paper 2 (Figures 5, 8 and 11), without recalculation. A dash indicates no published value."),
+        #p("Country means the country associated with the articles, not necessarily the journal's publisher. Region is the geographical region of the selected country."),
+        #p("Mainstream refers to indexing in Web of Science or Scopus. The percentage counts distinct journals, not articles. A journal may be both mainstream and locally classified.")))
+    ))}
 
 # Load country-journal records and update the selected countries
 country_comparison_server <- function(input, output, session) {
@@ -114,7 +114,7 @@ country_comparison_server <- function(input, output, session) {
     updateSelectInput(session, "cmp_dimension", selected = "informed")
     updateSelectizeInput(session, "cmp_country_1", selected = start_1)
     updateSelectizeInput(session, "cmp_country_2", selected = start_2)
-    for (i in 1:2) updateSelectInput(session, paste0("cmp_domain_", i), selected = "All domains")
+    for (i in 1:2) updateSelectInput(session, paste0("cmp_domain_", i), selected = "All fields")
   })
   
   country_for <- function(i) {
@@ -160,9 +160,7 @@ country_comparison_server <- function(input, output, session) {
                 situated = "Locally situated", informed = "Locally informed",
                 relevant = "Locally relevant", "")
     countries <- c(country_for(1), country_for(2))
-    paste0(d, " · ", paste(countries, collapse = " vs. "),
-           " · Reconstructed locality classification")
-  })
+    paste0(d, " · ", paste(countries, collapse = " vs. "))})
   
   # Output of each country column 
   output$cmp_country_columns <- renderUI({
@@ -174,20 +172,20 @@ country_comparison_server <- function(input, output, session) {
           div(class = "country-v2-column", key = paste0("country-", i),
               div(class = "country-v2-profile", uiOutput(paste0("cmp_profile_", i))),
               div(class = "country-v2-panel",
-                  h3("Articles by scientific domain"),
-                  p(class = "country-v2-help", "Share of counted articles across the four domains"),
+                  h3("Share of articles by field"),
+                  #p(class = "country-v2-help", "Share of counted articles across the four domains"),
                   plotly::plotlyOutput(paste0("cmp_domain_plot_", i), height = "265px")),
               div(class = "country-v2-panel",
-                  h3("Top 5 journals"),
-                  p(class = "country-v2-help", "Most articles attributed to ", ctry, " in 2023"),
+                  h3("Top 5 local journals"),
+                  #p(class = "country-v2-help", "Most articles attributed to ", ctry, " in 2023"),
                   uiOutput(paste0("cmp_top_", i))),
               div(class = "country-v2-panel country-v2-directory",
-                  h3("All journals"),
+                  h3("All local journals"),
                   div(class = "country-v2-directory-tools",
-                      selectInput(paste0("cmp_domain_", i), "Filter by domain",
-                                  choices = c("All domains", "Social Sciences", "Physical Sciences",
-                                              "Health Sciences", "Life Sciences", "Unknown"),
-                                  selected = "All domains", width = "100%")),
+                      selectInput(paste0("cmp_domain_", i), "Filter by field",
+                                  choices = c("All fields", "Social Sciences", "Physical Sciences",
+                                              "Health Sciences", "Life Sciences"),
+                                  selected = "All fields", width = "100%")),
                   DT::DTOutput(paste0("cmp_table_", i))))
         }))
   })
@@ -216,7 +214,7 @@ country_comparison_server <- function(input, output, session) {
           x$domain[which.max(x$articles_2023)]
         } else "Not available"
         main_field_share <- if (nrow(fields) && total_articles > 0) {
-          sprintf("%.1f%% of counted articles", 100 * max(x$articles_2023) / total_articles)
+          sprintf("%.1f%% of articles", 100 * max(x$articles_2023) / total_articles)
         } else "Insufficient data"
         missing_n <- sum(is.na(one$articles_2023))
         div(
@@ -224,11 +222,11 @@ country_comparison_server <- function(input, output, session) {
               h2(country), span(class = "country-v2-region", paste("Region:", region_for(country)))),
           div(class = "country-v2-hero-body",
               div(class = "country-v2-kpis",
-                  div(class = "country-v2-kpi", span("Distinct journals"), strong(fmt(n_journals))),
-                  div(class = "country-v2-kpi", span("Articles · 2023"), strong(fmt(total_articles))),
+                  div(class = "country-v2-kpi", span("Distinct local journals"), strong(fmt(n_journals))),
+                  div(class = "country-v2-kpi", span("Articles from 2023"), strong(fmt(total_articles))),
                   div(class = "country-v2-kpi", span("Indexed in WoS / Scopus"), strong(share)),
                   div(class = "country-v2-kpi", span("Non-English journals"), strong(non_english$pct)),
-                  div(class = "country-v2-kpi", span("Open access journals"), strong(open_access$pct)),div(class = "country-v2-kpi", span("Predominant field"), strong(class = "country-v2-kpi-field", dom), tags$small(main_field_share))),
+                  div(class = "country-v2-kpi", span("Open access journals"), strong(open_access$pct)),div(class = "country-v2-kpi", span("Most predominant field"), strong(class = "country-v2-kpi-field", dom), tags$small(main_field_share))),
               div(class = "country-v2-map-box", plotOutput(paste0("cmp_map_", i), height = "155px"))),
           if (missing_n > 0) p(class = "country-v2-footnote",
                                paste(fmt(missing_n), "journal–country records have an unavailable article count."))
@@ -309,7 +307,7 @@ country_comparison_server <- function(input, output, session) {
         one <- df_for()
         fields <- c("Social Sciences", "Physical Sciences", "Health Sciences", "Life Sciences")
         good <- one[!is.na(one$articles_2023) & one$domain %in% fields, , drop = FALSE]
-        if (!nrow(good)) return(plotly::plot_ly() |> plotly::layout(title = "No counted articles"))
+        if (!nrow(good)) return(plotly::plot_ly() |> plotly::layout(title = "No articles"))
         a <- stats::aggregate(articles_2023 ~ domain, data = good, FUN = sum)
         pct <- setNames(rep(0, length(fields)), fields)
         denominator <- sum(one$articles_2023, na.rm = TRUE)
@@ -320,7 +318,7 @@ country_comparison_server <- function(input, output, session) {
                         type = "bar", orientation = "h", marker = list(color = "#247B85"),
                         text = ~sprintf("%.1f%%", percentage), textposition = "outside",
                         customdata = ~hover, hovertemplate = "%{customdata}<extra></extra>") |>
-          plotly::layout(xaxis = list(title = "% of counted articles", range = c(0, 105)),
+          plotly::layout(xaxis = list(title = "% of articles", range = c(0, 105)),
                          yaxis = list(title = ""), margin = list(l = 135, r = 47, b = 55, t = 8),
                          showlegend = FALSE) |>
           plotly::config(displaylogo = FALSE, responsive = TRUE)
@@ -345,7 +343,7 @@ country_comparison_server <- function(input, output, session) {
       output[[paste0("cmp_table_", i)]] <- DT::renderDT({
         one <- df_for()
         domain_filter <- input[[paste0("cmp_domain_", i)]]
-        if (!is.null(domain_filter) && domain_filter != "All domains") {
+        if (!is.null(domain_filter) && domain_filter != "All fields") {
           dom <- ifelse(is.na(one$domain) | !nzchar(one$domain), "Unknown", one$domain)
           one <- one[dom == domain_filter, , drop = FALSE]
         }
@@ -367,7 +365,7 @@ country_comparison_server <- function(input, output, session) {
         DT::datatable(items, rownames = FALSE, escape = FALSE,
                       options = list(pageLength = 8, lengthMenu = c(8, 15, 30),
                                      scrollX = TRUE, order = list(list(1, "desc")),
-                                     language = list(emptyTable = "No journals match this domain")),
+                                     language = list(emptyTable = "No journals match this field")),
                       class = "stripe hover compact")
       }, server = TRUE)
     })
