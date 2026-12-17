@@ -6,7 +6,7 @@ server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 18640749
 appGuid:
-bundleId: 12945064
+bundleId: 12959109
 url: https://angelagpa.shinyapps.io/LocalJournalExplorer/
 version: 1
 asMultiple: FALSE

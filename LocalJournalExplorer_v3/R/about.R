@@ -16,7 +16,23 @@ about_panel <- function() {
         
         h2('About'),
         
-        p('')
+        p(
+          'The visualizations and data presented here are part of the article ',
+          
+          a('"Presence and visibility of local journals in international scientific databases"',
+            href = 'https://doi.org/10.1007/s11192-026-05810-y',
+            target = "_blank"),
+          
+          ' published in Scientometrics by Di Césare & Robinson-García (2026). 
+            This dashboard was developed within the project 
+            Scientific Teams and InequaliTies: Collaboration and Heterogeneity in Science (',
+          
+          a('STITCH - PID2024-155412OB-I00)',
+            href = 'https://uchass-ugr.github.io/stitch/',
+            target = "_blank"),
+          
+          ' , funded by MICIU/AEI/10.13039/501100011033 and by ERDF/EU.'
+        )
       ),
       
       # Authors
@@ -33,7 +49,7 @@ about_panel <- function() {
             alt = 'VDC'
           ),
           
-          h3('Victoria Di Césare'),
+          h3(tags$a('Victoria Di Césare', href='https://vdicesare.com', target='_blank', rel='noopener noreferrer')),
           
           p(
             class = 'about-author-description',
@@ -51,7 +67,7 @@ about_panel <- function() {
             alt = 'AGP'
           ),
           
-          h3('Ángela Gutiérrez-Paniza'),
+          h3(tags$a('Ángela Gutiérrez-Paniza', href='https://uchass.ugr.es/miembro/angela-gutierrez-paniza/', target='_blank', rel='noopener noreferrer')),
           
           p(
             class = 'about-author-description',

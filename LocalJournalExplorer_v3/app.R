@@ -46,13 +46,13 @@ locality_lookup <- list(
     title = 'Locally situated journals',
     caption = "Identified through the presence of toponyms in their articles' titles.",
     
-    desc_map_a = 'Description of map A for locally situated journals.',
+    desc_map_a = 'Sub-Saharan Africa stands out, with particularly high levels of local publications in countries such as Sierra Leone (77%), Niger (73%), Somalia (72%), and the Central African Republic (70%).',
     
-    desc_map_b = 'Description of map B for locally situated journals.',
+    desc_map_b = 'Most African countries publish their high shares of local research articles outside the mainstream. Countries like Finland (92%), Denmark (91%), the Netherlands (91%), and Australia (91%) publish 3 to 4 times less in locally situated journals, but they do so almost exclusively within the mainstream.',
     
-    desc_fields = 'Description of scientific fields for locally situated journals.',
+    desc_fields = 'Higher prevalence of non-mainstream local journals across fields, particularly in the Social Sciences (69%). Physical Sciences exhibits the highest proportion of mainstream local journals (49%). Non-English journals have a higher average prevalence outside the mainstream (x̄ = 65%). The highest share of non-mainstream local journals corresponds to the non-English Social Sciences (75%). Mainstream local journals are most present in the open access Physical Sciences (51%).',
     
-    desc_mainstream = 'Description of mainstream locally situated journals.'
+    desc_mainstream = 'Africa (x̃ = 58%) has the lowest median value, with countries like Chad (36%) and South Sudan (38%) showing the least participation in the mainstream. Oceania (x̃ = 87%) publishes its locally situated research almost exclusively in indexed journals. All regions show considerable variability between countries, with some of the lowest shares observed in Indonesia (35%) and Turkmenistan (40%).'
   ),
   
   producers = list(
@@ -60,13 +60,13 @@ locality_lookup <- list(
     title = 'Locally informed journals',
     caption = "Identified through the geographically concentrated references their articles list.",
     
-    desc_map_a = 'Description of map A for locally informed journals.',
+    desc_map_a = 'Indonesia (58%) stands out, with more than half of its articles published in local journals. United States and Brazil are also notable, since they publish 15% of their considerable 2023 output in locally informed journals.',
     
-    desc_map_b = 'Description of map B for locally informed journals.',
+    desc_map_b = 'A few countries from different regions show high proportions of local articles in the mainstream (e.g., Israel, Australia, the US, China, and South Africa, averaging 85%). There are widespread areas from South America, Africa, and Asia where non-mainstream dissemination of locally informed research predominates.',
     
-    desc_fields = 'Description of scientific fields for locally informed journals.',
+    desc_fields = 'Non-mainstream local journals predominate across fields, particularly in the Life (89%) and Physical Sciences (87%). Mainstream local journals reach their highest share in Health Sciences (31%). Almost all non-English (x̄ = 96%) and open access (x̄ = 86%) locally informed journals are non-mainstream. Non-English local journals from the Life Sciences are the most common outside the mainstream (99%). Open access local journals from the Health Sciences are the most present in the mainstream (22%).',
     
-    desc_mainstream = 'Description of mainstream locally informed journals.'
+    desc_mainstream = 'Africa and South America have the lowest median shares of mainstream locally informed journals. All other regions publish in more mainstream local journals, especially Oceania. Asia, Africa, and Europe present considerable variability at the country level. In North America, the lowest point in the distribution corresponds to the United States. 50% of the local journals in which the US publishes are non-mainstream.'
   ),
   
   recipients = list(
@@ -74,13 +74,13 @@ locality_lookup <- list(
     title = 'Locally relevant journals',
     caption = "Identified through the geographically concentrated citations their articles receive.",
     
-    desc_map_a = 'Description of map A for locally relevant journals.',
+    desc_map_a = 'Uniform and low values except for a few outstanding cases, like Indonesia (30%) and Nicaragua (20%).',
     
-    desc_map_b = 'Description of map B for locally relevant journals.',
+    desc_map_b = 'A few countries show an even mainstream-non-mainstream split (e.g., Greenland and Estonia). Most tend towards publication outside the mainstream. The lowest shares of articles are observed in Africa and Asia. Countries such as the United States (30%), Mexico (15%), and Brazil (10%) stand out due to the limited mainstream dissemination of their local articles. Their behaviour contrasts with that of South American neighbours such as Argentina, Chile, and Bolivia (x̄ = 32%).',
     
-    desc_fields = 'Description of scientific fields for locally relevant journals.',
+    desc_fields = 'Overall dominance of non-mainstream (x̄ = 92%) over mainstream (x̄ = 8%) local journals across fields. The Life Sciences display the lowest shares in the mainstream and the highest in the non-mainstream. In non-English and open access, non-mainstream local journals present a slight decline (x̄ = 90%), yet they still predominate over the mainstream.',
     
-    desc_mainstream = 'Description of mainstream locally relevant journals.'
+    desc_mainstream = 'Considerably low shares of mainstream indexing among the locally relevant journals. All regions tend towards the non-mainstream, particularly Africa (x̃ = 12%) and Asia (x̃ = 13%). Large scientific producers such as Brazil (16%) and the United States (20%) have some of the lowest mainstream presence in the Americas.'
   )
 )
 
@@ -111,12 +111,12 @@ locality_panel <- function(id) {
                                                                      choices=regiones_todas,multiple=TRUE,selected='Europe'))),
                                  actionButton(paste0('map_geo_reset_',id),'Show world',class='btn-outline-secondary')),
                              div(class='locality-map-grid',
-                                 card(class='locality-figure-card',card_header('Map A · Articles in local journals'),
+                                 card(class='locality-figure-card',card_header('Map A · Percentage of articles in local journals by country, relative to their total output'),
                                       leafletOutput(paste0('map_a_',id),height='510px'),
                                       map_range_control(paste0('map_min_a_',id),
                                                         '% of articles in local journals'),
                                       div(class='locality-chart-description', p(x$desc_map_a))),
-                                 card(class='locality-figure-card',card_header('Map B · Articles in mainstream local journals'),
+                                 card(class='locality-figure-card',card_header('Map B · Percentage of articles in mainstream local journals by country'),
                                       leafletOutput(paste0('map_b_',id),height='510px'),
                                       map_range_control(paste0('map_min_b_',id),
                                                         '% of articles in mainstream local journals'),
@@ -126,7 +126,7 @@ locality_panel <- function(id) {
                                  p('Explore the distribution of mainstream local journals by field, country, and region.')),
                              div(class='locality-mainstream-grid',
                                  card(class='locality-figure-card',
-                                      card_header('% of mainstream/non-mainstream local journals by field'),
+                                      card_header('Percentage of mainstream and non-mainstream local journals by field'),
                                       div(class='mainstream-inline-field-filter',
                                           selectInput(paste0('mainstream_field_',id),'Scientific field',
                                                       choices=c('All fields'='all',setNames(campos_orden,campos_orden)),
@@ -134,7 +134,7 @@ locality_panel <- function(id) {
                                       plotlyOutput(paste0('fields_',id),height='550px'),
                                       div(class='locality-chart-description', p(x$desc_fields))),
                                  card(class='locality-figure-card',
-                                      card_header('% of mainstream local journals by country and region'),
+                                      card_header('Percentage of mainstream indexing among the local journals each country publishes in, by region'),
                                       div(class='mainstream-inline-region-filter',
                                           selectInput(paste0('mainstream_region_b_',id),'Continent',
                                                       choices=c('All continents'='all',setNames(regiones_todas,regiones_todas)),
