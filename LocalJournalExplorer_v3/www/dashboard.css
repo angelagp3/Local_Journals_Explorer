@@ -211,6 +211,22 @@ body { background-color:#F3F6F8!important; overflow-y:auto!important; }
     height: 130px;
   }
 }
+@media (min-width: 761px) {
+
+  .ljcc .country-v2-grid:not(.country-v2-single) {
+    grid-template-rows: repeat(4, auto);
+    row-gap: 15px !important;
+  }
+
+  .ljcc .country-v2-grid:not(.country-v2-single)
+  > .country-v2-column {
+    display: grid !important;
+    grid-template-rows: subgrid;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+  }
+
+}
 
 /* Footer */
 .dashboard-footer {width: 100%;max-width: 1440px;margin: 20px auto 30px;padding: 0 16px;box-sizing: border-box;}

@@ -365,7 +365,14 @@ country_comparison_server <- function(input, output, session) {
         DT::datatable(items, rownames = FALSE, escape = FALSE,
                       options = list(pageLength = 8, lengthMenu = c(8, 15, 30),
                                      scrollX = TRUE, order = list(list(1, "desc")),
-                                     language = list(emptyTable = "No journals match this field")),
+                                     language = list(emptyTable = "No journals match this field"),
+                                     autoWidth = FALSE,
+                                     columnDefs = list(
+                                       list(width = "48%", targets = 0),
+                                       list(width = "13%", targets = 1),
+                                       list(width = "19%", targets = 2),
+                                       list(width = "20%", targets = 3)
+                                     )),
                       class = "stripe hover compact")
       }, server = TRUE)
     })

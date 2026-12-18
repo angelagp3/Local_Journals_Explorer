@@ -183,7 +183,7 @@ ui <- page_navbar(
       )
     )
   ),
-  header=tags$head(tags$link(rel='stylesheet',href = 'dashboard.css?v=5'),tags$script(src='map-gradient.js')),
+  header=tags$head(tags$link(rel='stylesheet',href = 'dashboard.css?v=6'),tags$script(src='map-gradient.js')),
   
   theme=bs_theme(version=5,bg='#F3F6F8',fg='#253B49',primary='#247B85'),
   inicio_panel(),
